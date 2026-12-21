@@ -1,19 +1,21 @@
 const skillsList = ["C#", "Avalonia", "JavaScript", "HTML", "CSS", "Git"];
 const skillsContainer = document.getElementById("skills");
 
-skillsList.forEach((item) => {
-  const tag = document.createElement("div");
-  tag.classList.add("skill-tag");
-  tag.textContent = item;
-  skillsContainer.appendChild(tag);
-});
+if (skillsContainer) {
+  skillsList.forEach((item) => {
+    const tag = document.createElement("div");
+    tag.classList.add("skill-tag");
+    tag.textContent = item;
+    skillsContainer.appendChild(tag);
+  });
+}
 
 const FLAGS = {
   ru: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect y='0.667' width='3' height='0.667' fill='%230039a6'/%3E%3Crect y='1.333' width='3' height='0.667' fill='%23d52b1e'/%3E%3C/svg%3E",
   en: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 30'%3E%3CclipPath id='s'%3E%3Cpath d='M0,0 v30 h60 v-30 z'/%3E%3C/clipPath%3E%3CclipPath id='t'%3E%3Cpath d='M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z'/%3E%3C/clipPath%3E%3Cg clip-path='url(%23s)'%3E%3Cpath d='M0,0 v30 h60 v-30 z' fill='%23012169'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' stroke='%23fff' stroke-width='6'/%3E%3Cpath d='M0,0 L60,30 M60,0 L0,30' clip-path='url(%23t)' stroke='%23C8102E' stroke-width='4'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23fff' stroke-width='10'/%3E%3Cpath d='M30,0 v30 M0,15 h60' stroke='%23C8102E' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E",
 };
 
-const TITLES = {
+const DEFAULT_TITLES = {
   ru: "Арсений Орлов | Junior Developer | Ростов-на-Дону",
   en: "Arseny Orlov | Junior Developer | Rostov-on-Don",
 };
@@ -61,6 +63,7 @@ function updateAgeText() {
 }
 
 function scheduleNextBirthdayUpdate() {
+  if (!document.getElementById("ageSubtitle")) return;
   const nowParts = getMoscowDateParts();
   const nextYear =
     nowParts.month > BIRTH_MONTH ||
@@ -69,7 +72,7 @@ function scheduleNextBirthdayUpdate() {
       : nowParts.year;
   const nextBirthday = new Date(`${nextYear}-10-01T00:00:00+03:00`).getTime();
   const msUntil = nextBirthday - Date.now();
-  const maxDelay = 2147483647; // ~24.8 дня (лимит setTimeout)
+  const maxDelay = 2147483647;
 
   if (msUntil > 0 && msUntil <= maxDelay) {
     setTimeout(() => {
@@ -78,9 +81,6 @@ function scheduleNextBirthdayUpdate() {
     }, msUntil + 100);
   }
 }
-
-updateAgeText();
-scheduleNextBirthdayUpdate();
 
 // ========== ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (LIGHT / DARK) ==========
 function updateThemeButtonLabel() {
@@ -112,8 +112,6 @@ if (themeToggle) {
     updateThemeButtonLabel();
   });
 }
-
-updateThemeButtonLabel();
 
 // ========== TOAST УВЕДОМЛЕНИЕ ==========
 let toastTimer = null;
@@ -147,34 +145,52 @@ if (copyMail) {
   });
 }
 
-// ========== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (RU / EN) ==========
-function switchLanguage() {
-  const isRu = document.documentElement.lang === "ru";
-  const newLang = isRu ? "en" : "ru";
+// ========== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (RU / EN) С СОХРАНЕНИЕМ ==========
+function applyLanguage(lang) {
+  const targetLang = lang === "en" ? "en" : "ru";
+  document.documentElement.lang = targetLang;
+  localStorage.setItem("lang", targetLang);
 
   document.querySelectorAll("[data-ru][data-en]").forEach((el) => {
-    el.textContent = el.getAttribute(`data-${newLang}`);
+    el.textContent = el.getAttribute(`data-${targetLang}`);
   });
 
-  document.documentElement.lang = newLang;
-  document.title = TITLES[newLang];
+  const customTitle = document.documentElement.getAttribute(
+    `data-title-${targetLang}`
+  );
+  document.title = customTitle || DEFAULT_TITLES[targetLang];
 
   const langBtn = document.querySelector(".langToggle");
   const flagImg = document.querySelector(".langToggle img");
   if (flagImg) {
-    flagImg.src = FLAGS[newLang];
-    flagImg.alt = newLang.toUpperCase();
+    flagImg.src = FLAGS[targetLang];
+    flagImg.alt = targetLang.toUpperCase();
   }
   if (langBtn) {
     langBtn.setAttribute(
       "aria-label",
-      newLang === "ru" ? "Switch language to English" : "Переключить язык на русский"
+      targetLang === "ru"
+        ? "Switch language to English"
+        : "Переключить язык на русский"
     );
   }
   updateThemeButtonLabel();
 }
 
-document.querySelector(".langToggle").addEventListener("click", switchLanguage);
+function switchLanguage() {
+  const current = document.documentElement.lang === "en" ? "en" : "ru";
+  applyLanguage(current === "ru" ? "en" : "ru");
+}
+
+const langToggleBtn = document.querySelector(".langToggle");
+if (langToggleBtn) {
+  langToggleBtn.addEventListener("click", switchLanguage);
+}
+
+const savedLang = localStorage.getItem("lang");
+applyLanguage(savedLang === "en" ? "en" : "ru");
+updateAgeText();
+scheduleNextBirthdayUpdate();
 
 // ========== СТАТИСТИКА CODEWARS ==========
 async function loadCodewarsStats() {
@@ -182,6 +198,7 @@ async function loadCodewarsStats() {
   const honorEl = document.getElementById("cw-honor");
   const completedEl = document.getElementById("cw-completed");
   const scoreEl = document.getElementById("cw-score");
+  if (!rankEl && !honorEl && !completedEl && !scoreEl) return;
 
   try {
     const res = await fetch("https://www.codewars.com/api/v1/users/Mikaso-Nakamoto");
