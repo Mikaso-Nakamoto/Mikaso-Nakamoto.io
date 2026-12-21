@@ -1,21 +1,84 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
     <link rel="stylesheet" href="index.css" />
     <link rel="icon" type="image/png" href="HolyC_Logo.svg.png" />
     <title>Арсений Орлов | Junior Developer | Ростов-на-Дону</title>
   </head>
 
   <body id="body">
-    <div class="langToggle">
-      <img
-        src="https://avatars.mds.yandex.net/get-entity_search/118194/224019704/S600xU_2x"
-        alt="RU"
-        style="cursor: pointer; width: 32px; height: 32px"
-      />
+    <div class="controls">
+      <button
+        type="button"
+        class="themeToggle"
+        id="themeToggle"
+        aria-label="Переключить тему"
+        title="Тема / Theme"
+      >
+        <svg
+          class="icon-moon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg
+          class="icon-sun"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        class="langToggle"
+        aria-label="Switch language to English"
+        title="RU / EN"
+      >
+        <img
+          src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect y='0.667' width='3' height='0.667' fill='%230039a6'/%3E%3Crect y='1.333' width='3' height='0.667' fill='%23d52b1e'/%3E%3C/svg%3E"
+          alt="RU"
+        />
+      </button>
     </div>
+
     <main>
       <div class="info">
         <!-- Левая колонка — фото -->
@@ -28,12 +91,13 @@
 
         <!-- Правая колонка -->
         <div class="infoshort">
-          <h2 data-ru="Орлов Арсений" data-en="Orlov Arseny">Орлов Арсений</h2>
+          <h2 data-ru="Орлов Арсений" data-en="Arseny Orlov">Орлов Арсений</h2>
           <h4
-            data-ru="15-летний студент | Ростов-на-Дону"
-            data-en="15-year-old student | Rostov-on-Don"
+            id="ageSubtitle"
+            data-ru="16-летний студент | Ростов-на-Дону"
+            data-en="16-year-old student | Rostov-on-Don"
           >
-            15-летний студент | Ростов-на-Дону
+            16-летний студент | Ростов-на-Дону
           </h4>
 
           <div class="project">
@@ -47,12 +111,10 @@
                   Внутриигровой оверлей
                 </h4>
                 <p
-                  data-ru="Оверлей для отображения информации в игре, написанный на C# с
-                  использованием Avalonia UI."
-                  data-en="An overlay for displaying information in the game, written in C# using Avalonia UI."
+                  data-ru="Оверлей для отображения информации в игре (CPU, GPU, RAM, FPS), написанный на C# с использованием Avalonia UI."
+                  data-en="An in-game overlay showing CPU, GPU, RAM, and FPS metrics, written in C# using Avalonia UI."
                 >
-                  Оверлей для отображения информации в игре, написанный на C# с
-                  использованием Avalonia UI.
+                  Оверлей для отображения информации в игре (CPU, GPU, RAM, FPS), написанный на C# с использованием Avalonia UI.
                 </p>
                 <a
                   href="https://github.com/Mikaso-Nakamoto/Play_Overlay"
@@ -69,16 +131,15 @@
               <div class="project-card">
                 <h4
                   data-ru="Сайт отслеживания курсов макроэкономики"
-                  data-en="Macroeconomics Course Tracking Website"
+                  data-en="Macroeconomics Tracking Website"
                 >
                   Сайт отслеживания курсов макроэкономики
                 </h4>
                 <p
-                  data-ru=" Веб-приложение для мониторинга экономических показателей (в
-                  разработке)."
-                  data-en="A web application for monitoring economic indicators (under development)."
+                  data-ru="Victoria Falls — веб-приложение для мониторинга экономических показателей и конвертера валют (в разработке)."
+                  data-en="Victoria Falls — a web application for monitoring economic indicators and currency conversion (under development)."
                 >
-                  Victoria Falls — веб-приложение для мониторинга экономических показателей .
+                  Victoria Falls — веб-приложение для мониторинга экономических показателей и конвертера валют (в разработке).
                 </p>
                 <a
                   href="https://mikaso-nakamoto.github.io/Victoria_Falls/"
@@ -92,7 +153,6 @@
                 </a>
               </div>
 
-              <!-- Третья карточка будет автоматически под первыми двумя -->
               <div class="project-card">
                 <h4
                   data-ru="Калькулятор уравнений"
@@ -101,16 +161,38 @@
                   Калькулятор уравнений
                 </h4>
                 <p
-                  data-ru="Удобный калькулятор математических уравнений, написанный на
-                  C#."
-                  data-en="A convenient calculator for mathematical equations written in
- C#."
+                  data-ru="Консольный калькулятор линейных и квадратных уравнений, написанный на C#."
+                  data-en="A console calculator for linear and quadratic equations written in C#."
                 >
-                  Удобный калькулятор математических уравнений, написанный на
-                  C#.
+                  Консольный калькулятор линейных и квадратных уравнений, написанный на C#.
                 </p>
                 <a
                   href="https://github.com/Mikaso-Nakamoto/Equation_calculator"
+                  target="_blank"
+                  class="card-link"
+                  rel="noopener noreferrer"
+                  data-ru="Посмотреть на GitHub →"
+                  data-en="View on GitHub →"
+                >
+                  Посмотреть на GitHub →
+                </a>
+              </div>
+
+              <div class="project-card">
+                <h4
+                  data-ru="Решения задач Codewars"
+                  data-en="Codewars Solutions"
+                >
+                  Решения задач Codewars
+                </h4>
+                <p
+                  data-ru="Коллекция моих решений алгоритмических задач (kata) с Codewars на JavaScript, разложенных по уровням сложности."
+                  data-en="A collection of my JavaScript kata solutions from Codewars, organized by difficulty level."
+                >
+                  Коллекция моих решений алгоритмических задач (kata) с Codewars на JavaScript, разложенных по уровням сложности.
+                </p>
+                <a
+                  href="https://github.com/Mikaso-Nakamoto/codewars-solutions"
                   target="_blank"
                   class="card-link"
                   rel="noopener noreferrer"
@@ -124,56 +206,118 @@
           </div>
 
           <div class="Me">
-            <h3 data-ru="Обо мне:" data-en="About me:">Обо мне:</h3>
-            <p></p>
+            <h3 data-ru="Обо мне" data-en="About me">Обо мне</h3>
+            <p
+              data-ru="Увлекаюсь разработкой десктопных и веб-приложений. Работаю с C#, Avalonia UI, JavaScript, HTML и CSS, постоянно практикуюсь на пет-проектах и алгоритмических задачах на Codewars."
+              data-en="I enjoy building desktop and web applications. I work with C#, Avalonia UI, JavaScript, HTML, and CSS, constantly practicing through pet projects and algorithmic katas on Codewars."
+            >
+              Увлекаюсь разработкой десктопных и веб-приложений. Работаю с C#, Avalonia UI, JavaScript, HTML и CSS, постоянно практикуюсь на пет-проектах и алгоритмических задачах на Codewars.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Виджет статистики Codewars -->
+      <div class="codewars-widget">
+        <div class="cw-header">
+          <h3 data-ru="Статистика Codewars" data-en="Codewars Stats">
+            Статистика Codewars
+          </h3>
+          <a
+            href="https://www.codewars.com/users/Mikaso-Nakamoto"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cw-badge-link"
+            aria-label="Codewars profile Mikaso-Nakamoto"
+          >
+            <img
+              src="https://www.codewars.com/users/Mikaso-Nakamoto/badges/large"
+              alt="Codewars Badge"
+              loading="lazy"
+            />
+          </a>
+        </div>
+
+        <div class="cw-stats">
+          <div class="cw-stat">
+            <span class="cw-stat-value" id="cw-rank">7 kyu</span>
+            <span class="cw-stat-label" data-ru="Ранг" data-en="Rank">Ранг</span>
+          </div>
+          <div class="cw-stat">
+            <span class="cw-stat-value" id="cw-honor">76</span>
+            <span class="cw-stat-label" data-ru="Honor" data-en="Honor">Honor</span>
+          </div>
+          <div class="cw-stat">
+            <span class="cw-stat-value" id="cw-completed">18</span>
+            <span
+              class="cw-stat-label"
+              data-ru="Решено задач"
+              data-en="Completed katas"
+              >Решено задач</span
+            >
+          </div>
+          <div class="cw-stat">
+            <span class="cw-stat-value" id="cw-score">59</span>
+            <span
+              class="cw-stat-label"
+              data-ru="Очки (JS)"
+              data-en="Score (JS)"
+              >Очки (JS)</span
+            >
           </div>
         </div>
       </div>
     </main>
+
     <section id="contact">
-      <h3 data-ru="связаться" data-en="contact">связаться</h3>
+      <h3 data-ru="Связаться" data-en="Contact">Связаться</h3>
       <div id="mylist">
         <ul>
           <li>
-            <h4>
-              <span data-ru="почта:" data-en="mail:"> почта: </span>
-              <a
-                href="mailto:mikaso.nakamoto@gmail.com"
-                class="copy-link"
-                data-copy="mikaso.nakamoto@gmail.com"
-                id="copyMail"
-                >mikaso.nakamoto@gmail.com</a
-              >
-            </h4>
+            <a
+              href="mailto:mikaso.nakamoto@gmail.com"
+              class="contact-pill"
+              id="copyMail"
+              data-copy="mikaso.nakamoto@gmail.com"
+            >
+              <span data-ru="Почта:" data-en="Email:">Почта:</span>
+              mikaso.nakamoto@gmail.com
+            </a>
           </li>
           <li>
-            <h4>
-              <a
-                href="https://t.me/Mikaso_Nakamoto"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-copy="https://t.me/Mikaso_Nakamoto"
-                class="copy-link"
-              >
-                Telegram</a
-              >
-            </h4>
+            <a
+              href="https://t.me/Mikaso_Nakamoto"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill"
+            >
+              Telegram
+            </a>
           </li>
           <li>
-            <h4>
-              <a
-                href="https://github.com/Mikaso-Nakamoto"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="copy-link"
-                data-copy="https://github.com/Mikaso-Nakamoto"
-                >GitHub</a
-              >
-            </h4>
+            <a
+              href="https://github.com/Mikaso-Nakamoto"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill"
+            >
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.codewars.com/users/Mikaso-Nakamoto"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact-pill"
+            >
+              Codewars
+            </a>
           </li>
         </ul>
       </div>
     </section>
+
     <footer>
       <i
         data-ru="© 2026 Арсений Орлов. Все права защищены лично мной."
@@ -181,6 +325,9 @@
         >© 2026 Арсений Орлов. Все права защищены лично мной.</i
       >
     </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
     <script src="index.js"></script>
   </body>
 </html>
