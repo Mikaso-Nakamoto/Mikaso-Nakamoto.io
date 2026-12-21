@@ -313,41 +313,104 @@
         </p>
       </div>
 
-      <!-- Виджет статистики Codewars -->
-      <div class="codewars-widget">
-        <div class="cw-header">
-          <h3 data-ru="Статистика Codewars" data-en="Codewars Stats">
-            Статистика Codewars
-          </h3>
+      <!-- Виджеты статистики: Codewars + GitHub (50/50) -->
+      <div class="stats-row">
+        <div class="codewars-widget">
+          <div class="cw-header">
+            <h3 data-ru="Статистика Codewars" data-en="Codewars Stats">
+              Статистика Codewars
+            </h3>
+          </div>
+
+          <div class="cw-stats cw-stats-2x2">
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="cw-rank">7 kyu</span>
+              <span class="cw-stat-label" data-ru="Ранг" data-en="Rank">Ранг</span>
+            </div>
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="cw-honor">76</span>
+              <span class="cw-stat-label" data-ru="Honor" data-en="Honor">Honor</span>
+            </div>
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="cw-completed">18</span>
+              <span
+                class="cw-stat-label"
+                data-ru="Решено задач"
+                data-en="Completed katas"
+                >Решено задач</span
+              >
+            </div>
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="cw-score">59</span>
+              <span
+                class="cw-stat-label"
+                data-ru="Очки (JS)"
+                data-en="Score (JS)"
+                >Очки (JS)</span
+              >
+            </div>
+          </div>
         </div>
 
-        <div class="cw-stats">
-          <div class="cw-stat">
-            <span class="cw-stat-value" id="cw-rank">7 kyu</span>
-            <span class="cw-stat-label" data-ru="Ранг" data-en="Rank">Ранг</span>
-          </div>
-          <div class="cw-stat">
-            <span class="cw-stat-value" id="cw-honor">76</span>
-            <span class="cw-stat-label" data-ru="Honor" data-en="Honor">Honor</span>
-          </div>
-          <div class="cw-stat">
-            <span class="cw-stat-value" id="cw-completed">18</span>
-            <span
-              class="cw-stat-label"
-              data-ru="Решено задач"
-              data-en="Completed katas"
-              >Решено задач</span
+        <div class="github-widget">
+          <div class="cw-header">
+            <h3 data-ru="Статистика GitHub" data-en="GitHub Stats">
+              Статистика GitHub
+            </h3>
+            <a
+              href="https://github.com/Mikaso-Nakamoto"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="gh-profile-link"
+              >@Mikaso-Nakamoto ↗</a
             >
           </div>
-          <div class="cw-stat">
-            <span class="cw-stat-value" id="cw-score">59</span>
-            <span
-              class="cw-stat-label"
-              data-ru="Очки (JS)"
-              data-en="Score (JS)"
-              >Очки (JS)</span
-            >
+
+          <div class="cw-stats gh-stats-3">
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="gh-repos">11</span>
+              <span class="cw-stat-label" data-ru="Репозитории" data-en="Repos">Репозитории</span>
+            </div>
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="gh-stars">0</span>
+              <span class="cw-stat-label" data-ru="Звёзды" data-en="Stars">Звёзды</span>
+            </div>
+            <div class="cw-stat">
+              <span class="cw-stat-value" id="gh-followers">0</span>
+              <span class="cw-stat-label" data-ru="Подписчики" data-en="Followers">Подписчики</span>
+            </div>
           </div>
+
+          <div class="gh-langs">
+            <div class="gh-lang-bar" id="gh-lang-bar"></div>
+            <div class="gh-lang-legend" id="gh-lang-legend"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Календарь коммитов GitHub -->
+      <div class="contrib-widget">
+        <div class="contrib-header">
+          <div class="contrib-title-wrap">
+            <h3 data-ru="Активность на GitHub" data-en="GitHub Activity">
+              Активность на GitHub
+            </h3>
+            <span class="contrib-total" id="gh-contrib-total" data-ru="за последний год" data-en="in the last year">
+              за последний год
+            </span>
+          </div>
+          <div class="contrib-legend">
+            <span data-ru="Меньше" data-en="Less">Меньше</span>
+            <span class="contrib-cell lvl-0"></span>
+            <span class="contrib-cell lvl-1"></span>
+            <span class="contrib-cell lvl-2"></span>
+            <span class="contrib-cell lvl-3"></span>
+            <span class="contrib-cell lvl-4"></span>
+            <span data-ru="Больше" data-en="More">Больше</span>
+          </div>
+        </div>
+        <div class="contrib-scroll">
+          <div class="contrib-grid" id="gh-contrib-grid"></div>
         </div>
       </div>
     </main>

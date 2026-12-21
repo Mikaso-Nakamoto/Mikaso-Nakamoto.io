@@ -224,3 +224,162 @@ async function loadCodewarsStats() {
 }
 
 loadCodewarsStats();
+
+// ========== СТАТИСТИКА GITHUB + КАЛЕНДАРЬ КОММИТОВ ==========
+const LANG_COLORS = {
+  JavaScript: "#f1e05a",
+  TypeScript: "#3178c6",
+  "C#": "#178600",
+  PowerShell: "#012456",
+  HTML: "#e34c26",
+  CSS: "#563d7c",
+  Python: "#3572A5",
+  Batchfile: "#C1F12E",
+  Shell: "#89e051",
+};
+
+function renderLangFallback() {
+  const bar = document.getElementById("gh-lang-bar");
+  const legend = document.getElementById("gh-lang-legend");
+  if (!bar || !legend) return;
+  const fallback = [
+    ["JavaScript", 35],
+    ["C#", 35],
+    ["HTML", 15],
+    ["TypeScript", 15],
+  ];
+  bar.innerHTML = "";
+  legend.innerHTML = "";
+  fallback.forEach(([name, pct]) => {
+    const color = LANG_COLORS[name] || "#94a3b8";
+    const seg = document.createElement("div");
+    seg.className = "gh-lang-seg";
+    seg.style.width = `${pct}%`;
+    seg.style.background = color;
+    bar.appendChild(seg);
+
+    const item = document.createElement("span");
+    item.className = "gh-lang-item";
+    item.innerHTML = `<span class="gh-lang-dot" style="background:${color}"></span>${name} ${pct}%`;
+    legend.appendChild(item);
+  });
+}
+
+async function loadGitHubStats() {
+  const reposEl = document.getElementById("gh-repos");
+  const starsEl = document.getElementById("gh-stars");
+  const followersEl = document.getElementById("gh-followers");
+  const bar = document.getElementById("gh-lang-bar");
+  const legend = document.getElementById("gh-lang-legend");
+  if (!reposEl && !bar) return;
+
+  try {
+    const [userRes, reposRes] = await Promise.all([
+      fetch("https://api.github.com/users/Mikaso-Nakamoto"),
+      fetch("https://api.github.com/users/Mikaso-Nakamoto/repos?per_page=100"),
+    ]);
+
+    if (userRes.ok) {
+      const user = await userRes.json();
+      if (reposEl && typeof user.public_repos === "number") {
+        reposEl.textContent = user.public_repos;
+      }
+      if (followersEl && typeof user.followers === "number") {
+        followersEl.textContent = user.followers;
+      }
+    }
+
+    if (reposRes.ok) {
+      const repos = await reposRes.json();
+      if (Array.isArray(repos)) {
+        const totalStars = repos.reduce(
+          (sum, r) => sum + (Number(r.stargazers_count) || 0),
+          0
+        );
+        if (starsEl) starsEl.textContent = totalStars;
+
+        const counts = {};
+        let totalWithLang = 0;
+        repos.forEach((r) => {
+          if (r.language) {
+            counts[r.language] = (counts[r.language] || 0) + 1;
+            totalWithLang += 1;
+          }
+        });
+
+        if (bar && legend && totalWithLang > 0) {
+          const sorted = Object.entries(counts)
+            .sort((a, b) => b[1] - a[1])
+            .slice(0, 5);
+          bar.innerHTML = "";
+          legend.innerHTML = "";
+          sorted.forEach(([name, cnt]) => {
+            const pct = Math.round((cnt / totalWithLang) * 100);
+            const color = LANG_COLORS[name] || "#94a3b8";
+
+            const seg = document.createElement("div");
+            seg.className = "gh-lang-seg";
+            seg.style.width = `${pct}%`;
+            seg.style.background = color;
+            seg.title = `${name}: ${pct}%`;
+            bar.appendChild(seg);
+
+            const item = document.createElement("span");
+            item.className = "gh-lang-item";
+            const dot = document.createElement("span");
+            dot.className = "gh-lang-dot";
+            dot.style.background = color;
+            item.appendChild(dot);
+            item.appendChild(document.createTextNode(`${name} ${pct}%`));
+            legend.appendChild(item);
+          });
+        } else {
+          renderLangFallback();
+        }
+      }
+    } else {
+      renderLangFallback();
+    }
+  } catch (err) {
+    console.warn("GitHub API unavailable:", err);
+    renderLangFallback();
+  }
+}
+
+async function loadGitHubContributions() {
+  const grid = document.getElementById("gh-contrib-grid");
+  const totalEl = document.getElementById("gh-contrib-total");
+  if (!grid) return;
+
+  try {
+    const res = await fetch(
+      "https://github-contributions-api.jogruber.de/v4/Mikaso-Nakamoto?y=last"
+    );
+    if (!res.ok) return;
+    const data = await res.json();
+    const list = Array.isArray(data.contributions) ? data.contributions : [];
+    const total = data.total?.lastYear;
+
+    if (totalEl && typeof total === "number") {
+      const ruText = `${total} событий за последний год`;
+      const enText = `${total} contributions in the last year`;
+      totalEl.setAttribute("data-ru", ruText);
+      totalEl.setAttribute("data-en", enText);
+      totalEl.textContent = document.documentElement.lang === "en" ? enText : ruText;
+    }
+
+    grid.innerHTML = "";
+    list.forEach((day) => {
+      const cell = document.createElement("span");
+      const lvl = Math.min(4, Math.max(0, Number(day.level) || 0));
+      cell.className = `contrib-cell lvl-${lvl}`;
+      cell.title = `${day.date}: ${day.count}`;
+      grid.appendChild(cell);
+    });
+  } catch (err) {
+    console.warn("Contributions API unavailable:", err);
+  }
+}
+
+loadGitHubStats();
+loadGitHubContributions();
