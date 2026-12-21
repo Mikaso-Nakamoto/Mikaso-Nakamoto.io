@@ -18,6 +18,104 @@ const TITLES = {
   en: "Arseny Orlov | Junior Developer | Rostov-on-Don",
 };
 
+// ========== АВТООБНОВЛЕНИЕ ВОЗРАСТА (1 ОКТЯБРЯ В 00:00 MSK) ==========
+const BIRTH_YEAR = 2011;
+const BIRTH_MONTH = 10; // Октябрь
+const BIRTH_DAY = 1;
+
+function getMoscowDateParts(date = new Date()) {
+  const formatter = new Intl.DateTimeFormat("en-CA", {
+    timeZone: "Europe/Moscow",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+  });
+  const parts = Object.fromEntries(
+    formatter.formatToParts(date).map((p) => [p.type, p.value])
+  );
+  return {
+    year: Number(parts.year),
+    month: Number(parts.month),
+    day: Number(parts.day),
+  };
+}
+
+function getCurrentAge() {
+  const now = getMoscowDateParts();
+  let age = now.year - BIRTH_YEAR;
+  if (now.month < BIRTH_MONTH || (now.month === BIRTH_MONTH && now.day < BIRTH_DAY)) {
+    age -= 1;
+  }
+  return age;
+}
+
+function updateAgeText() {
+  const ageEl = document.getElementById("ageSubtitle");
+  if (!ageEl) return;
+  const age = getCurrentAge();
+  const ruText = `${age}-летний студент | Ростов-на-Дону`;
+  const enText = `${age}-year-old student | Rostov-on-Don`;
+  ageEl.setAttribute("data-ru", ruText);
+  ageEl.setAttribute("data-en", enText);
+  ageEl.textContent = document.documentElement.lang === "en" ? enText : ruText;
+}
+
+function scheduleNextBirthdayUpdate() {
+  const nowParts = getMoscowDateParts();
+  const nextYear =
+    nowParts.month > BIRTH_MONTH ||
+    (nowParts.month === BIRTH_MONTH && nowParts.day >= BIRTH_DAY)
+      ? nowParts.year + 1
+      : nowParts.year;
+  const nextBirthday = new Date(`${nextYear}-10-01T00:00:00+03:00`).getTime();
+  const msUntil = nextBirthday - Date.now();
+  const maxDelay = 2147483647; // ~24.8 дня (лимит setTimeout)
+
+  if (msUntil > 0 && msUntil <= maxDelay) {
+    setTimeout(() => {
+      updateAgeText();
+      scheduleNextBirthdayUpdate();
+    }, msUntil + 100);
+  }
+}
+
+updateAgeText();
+scheduleNextBirthdayUpdate();
+
+// ========== ПЕРЕКЛЮЧАТЕЛЬ ТЕМЫ (LIGHT / DARK) ==========
+function updateThemeButtonLabel() {
+  const themeBtn = document.getElementById("themeToggle");
+  if (!themeBtn) return;
+  const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+  const isRu = document.documentElement.lang === "ru";
+  const label = isRu
+    ? isDark
+      ? "Включить светлую тему"
+      : "Включить тёмную тему"
+    : isDark
+      ? "Switch to light theme"
+      : "Switch to dark theme";
+  themeBtn.setAttribute("aria-label", label);
+  themeBtn.setAttribute("title", label);
+}
+
+const themeToggle = document.getElementById("themeToggle");
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const current =
+      document.documentElement.getAttribute("data-theme") === "dark"
+        ? "dark"
+        : "light";
+    const next = current === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("theme", next);
+    updateThemeButtonLabel();
+  });
+}
+
+updateThemeButtonLabel();
+
+// ========== TOAST УВЕДОМЛЕНИЕ ==========
 let toastTimer = null;
 function showToast(message) {
   const toast = document.getElementById("toast");
@@ -39,7 +137,9 @@ if (copyMail) {
 
     try {
       await navigator.clipboard.writeText(text);
-      showToast(isRu ? "Почта скопирована в буфер обмена" : "Email copied to clipboard");
+      showToast(
+        isRu ? "Почта скопирована в буфер обмена" : "Email copied to clipboard"
+      );
     } catch (err) {
       console.error("Copy error:", err);
       showToast(isRu ? "Не удалось скопировать почту" : "Failed to copy email");
@@ -47,6 +147,7 @@ if (copyMail) {
   });
 }
 
+// ========== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА (RU / EN) ==========
 function switchLanguage() {
   const isRu = document.documentElement.lang === "ru";
   const newLang = isRu ? "en" : "ru";
@@ -70,10 +171,12 @@ function switchLanguage() {
       newLang === "ru" ? "Switch language to English" : "Переключить язык на русский"
     );
   }
+  updateThemeButtonLabel();
 }
 
 document.querySelector(".langToggle").addEventListener("click", switchLanguage);
 
+// ========== СТАТИСТИКА CODEWARS ==========
 async function loadCodewarsStats() {
   const rankEl = document.getElementById("cw-rank");
   const honorEl = document.getElementById("cw-honor");

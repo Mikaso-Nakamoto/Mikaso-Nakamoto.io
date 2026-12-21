@@ -1,3 +1,53 @@
+:root {
+    --text: rgb(2, 2, 80);
+    --text-muted: rgba(2, 2, 80, 0.85);
+    --accent: rgb(7, 7, 172);
+    --overlay: rgba(5, 10, 28, 0);
+    --main-bg: rgba(255, 255, 255, 0.16);
+    --main-border: rgba(255, 255, 255, 0.38);
+    --card-bg: rgba(255, 255, 255, 0.18);
+    --card-bg-hover: rgba(255, 255, 255, 0.3);
+    --card-border: rgba(255, 255, 255, 0.36);
+    --pill-bg: rgba(255, 255, 255, 0.25);
+    --pill-bg-hover: rgba(255, 255, 255, 0.4);
+    --pill-border: rgba(255, 255, 255, 0.4);
+    --section-bg: rgba(255, 255, 255, 0.14);
+    --section-border: rgba(255, 255, 255, 0.28);
+    --footer-bg: rgba(255, 255, 255, 0.24);
+    --footer-border: rgba(255, 255, 255, 0.34);
+    --photo-border: rgba(255, 255, 255, 0.45);
+    --shadow: 0 25px 65px rgba(0, 0, 0, 0.28);
+    --toast-bg: rgba(12, 18, 68, 0.94);
+    --toast-text: #ffffff;
+    --toast-border: rgba(255, 255, 255, 0.25);
+    --selection-color: rgba(7, 7, 172, 0.767);
+}
+
+[data-theme="dark"] {
+    --text: #e8eefc;
+    --text-muted: rgba(203, 213, 225, 0.9);
+    --accent: #93c5fd;
+    --overlay: rgba(5, 10, 28, 0.58);
+    --main-bg: rgba(15, 23, 42, 0.56);
+    --main-border: rgba(255, 255, 255, 0.14);
+    --card-bg: rgba(15, 23, 42, 0.52);
+    --card-bg-hover: rgba(30, 41, 59, 0.68);
+    --card-border: rgba(255, 255, 255, 0.14);
+    --pill-bg: rgba(30, 41, 59, 0.6);
+    --pill-bg-hover: rgba(51, 65, 85, 0.78);
+    --pill-border: rgba(255, 255, 255, 0.18);
+    --section-bg: rgba(15, 23, 42, 0.54);
+    --section-border: rgba(255, 255, 255, 0.14);
+    --footer-bg: rgba(15, 23, 42, 0.6);
+    --footer-border: rgba(255, 255, 255, 0.16);
+    --photo-border: rgba(255, 255, 255, 0.22);
+    --shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+    --toast-bg: rgba(226, 232, 240, 0.96);
+    --toast-text: #0f172a;
+    --toast-border: rgba(255, 255, 255, 0.4);
+    --selection-color: #93c5fd;
+}
+
 *,
 *::before,
 *::after {
@@ -7,12 +57,12 @@
 * {
     margin: 0;
     padding: 0;
-    color: rgb(2, 2, 80);
 }
 
 body {
     margin: 0;
-    padding: 0;
+    padding: 68px 0 0 0;
+    color: var(--text);
     line-height: 1.6;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-image: url("https://upload.wikimedia.org/wikipedia/commons/e/e3/%D0%9A%D1%80%D1%8B%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_21_%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F_2019_%D0%B3%D0%BE%D0%B4%D0%B0.jpg");
@@ -21,6 +71,18 @@ body {
     background-attachment: fixed;
     background-repeat: no-repeat;
     min-height: 100vh;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: var(--overlay);
+    pointer-events: none;
+    z-index: -1;
+    transition: background 0.35s ease;
 }
 
 div {
@@ -66,15 +128,16 @@ a {
 /* ====================== ГЛАВНЫЙ БЛОК ====================== */
 main {
     max-width: 1200px;
-    margin: 40px auto;
+    margin: 0 auto 40px auto;
     padding: 55px 60px;
     border-radius: 34px;
-    background: rgba(255, 255, 255, 0.15);
+    background: var(--main-bg);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-    border: 1px solid rgba(255, 255, 255, 0.38);
-    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.28);
+    border: 1px solid var(--main-border);
+    box-shadow: var(--shadow);
     overflow: hidden;
+    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* Фото + контент */
@@ -90,7 +153,8 @@ main {
     height: 430px;
     object-fit: cover;
     border-radius: 26px;
-    border: 3px solid rgba(255, 255, 255, 0.45);
+    border: 3px solid var(--photo-border);
+    transition: border-color 0.3s ease;
 }
 
 /* Правая колонка */
@@ -115,18 +179,18 @@ main {
 }
 
 .skill-tag {
-    background: rgba(255, 255, 255, 0.28);
+    background: var(--pill-bg);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     padding: 9px 22px;
     border-radius: 50px;
     font-weight: 500;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid var(--pill-border);
     transition: all 0.3s ease;
 }
 
 .skill-tag:hover {
-    background: rgba(255, 255, 255, 0.4);
+    background: var(--pill-bg-hover);
     transform: scale(1.05);
 }
 
@@ -141,10 +205,10 @@ main {
 .project-card {
     display: flex;
     flex-direction: column;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--card-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--card-border);
     border-radius: 22px;
     padding: 24px 22px;
     transition: all 0.35s ease;
@@ -153,31 +217,31 @@ main {
 
 .project-card:hover {
     transform: translateY(-6px);
-    background: rgba(255, 255, 255, 0.28);
+    background: var(--card-bg-hover);
 }
 
 .project-card h4 {
     font-size: 1.2rem;
     margin-bottom: 10px;
-    color: rgb(2, 2, 80);
+    color: var(--text);
 }
 
 .project-card p {
     font-size: 0.96rem;
     line-height: 1.55;
     margin-bottom: 18px;
-    opacity: 0.92;
+    color: var(--text-muted);
 }
 
 .card-link {
     margin-top: auto;
     font-weight: 600;
-    color: rgb(2, 2, 80);
+    color: var(--text);
     transition: color 0.25s ease;
 }
 
 .card-link:hover {
-    color: rgb(7, 7, 172);
+    color: var(--accent);
 }
 
 /* ========== ОБО МНЕ ========== */
@@ -185,8 +249,9 @@ main {
     margin-top: 14px;
     padding: 20px 22px;
     border-radius: 20px;
-    background: rgba(255, 255, 255, 0.16);
-    border: 1px solid rgba(255, 255, 255, 0.3);
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .Me h3 {
@@ -196,7 +261,7 @@ main {
 .Me p {
     font-size: 0.98rem;
     line-height: 1.65;
-    opacity: 0.94;
+    color: var(--text-muted);
 }
 
 /* ========== CODEWARS ВИДЖЕТ ========== */
@@ -204,10 +269,11 @@ main {
     margin-top: 32px;
     padding: 24px 26px;
     border-radius: 24px;
-    background: rgba(255, 255, 255, 0.18);
+    background: var(--card-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--card-border);
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 .cw-header {
@@ -249,28 +315,28 @@ main {
     justify-content: center;
     padding: 14px 12px;
     border-radius: 16px;
-    background: rgba(255, 255, 255, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.36);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
     text-align: center;
-    transition: transform 0.25s ease, background 0.25s ease;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.3s ease;
 }
 
 .cw-stat:hover {
     transform: translateY(-3px);
-    background: rgba(255, 255, 255, 0.34);
+    background: var(--pill-bg-hover);
 }
 
 .cw-stat-value {
     font-size: 1.45rem;
     font-weight: 700;
-    color: rgb(2, 2, 80);
+    color: var(--text);
     line-height: 1.2;
 }
 
 .cw-stat-label {
     font-size: 0.85rem;
     margin-top: 4px;
-    opacity: 0.85;
+    color: var(--text-muted);
 }
 
 /* ========== КОНТАКТЫ И ФУТЕР ========== */
@@ -279,10 +345,11 @@ section {
     margin: 28px auto;
     padding: 25px 40px;
     border-radius: 30px;
-    background: rgba(255, 255, 255, 0.14);
+    background: var(--section-bg);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid rgba(255, 255, 255, 0.28);
+    border: 1px solid var(--section-border);
+    transition: background 0.3s ease, border-color 0.3s ease;
 }
 
 section h3 {
@@ -301,15 +368,16 @@ section h3 {
     gap: 6px;
     padding: 10px 20px;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.24);
-    border: 1px solid rgba(255, 255, 255, 0.38);
+    background: var(--pill-bg);
+    border: 1px solid var(--pill-border);
     font-weight: 600;
     font-size: 0.95rem;
+    color: var(--text);
     transition: all 0.25s ease;
 }
 
 .contact-pill:hover {
-    background: rgba(255, 255, 255, 0.38);
+    background: var(--pill-bg-hover);
     transform: translateY(-2px);
 }
 
@@ -324,32 +392,65 @@ footer i {
     display: inline-block;
     padding: 8px 20px;
     border-radius: 50px;
-    background: rgba(255, 255, 255, 0.22);
+    background: var(--footer-bg);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.32);
-    color: rgb(2, 2, 80);
+    border: 1px solid var(--footer-border);
+    color: var(--text);
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
 }
 
-/* ========== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ========== */
-.langToggle {
-    position: fixed;
+/* ========== ПЕРЕКЛЮЧАТЕЛИ (ТЕМА И ЯЗЫК) ========== */
+.controls {
+    position: absolute;
     top: 20px;
     right: 20px;
     z-index: 100;
     display: flex;
     align-items: center;
+    gap: 10px;
+}
+
+.langToggle,
+.themeToggle {
+    display: flex;
+    align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.24);
+    background: var(--pill-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.4);
-    width: 44px;
+    border: 1px solid var(--pill-border);
     height: 36px;
     border-radius: 10px;
     padding: 4px;
     cursor: pointer;
-    transition: transform 0.25s ease, background 0.25s ease;
+    color: var(--text);
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.langToggle {
+    width: 44px;
+}
+
+.themeToggle {
+    width: 38px;
+}
+
+.themeToggle svg {
+    width: 18px;
+    height: 18px;
+}
+
+.icon-sun {
+    display: none;
+}
+
+[data-theme="dark"] .icon-sun {
+    display: block;
+}
+
+[data-theme="dark"] .icon-moon {
+    display: none;
 }
 
 .langToggle img {
@@ -359,9 +460,10 @@ footer i {
     border-radius: 6px;
 }
 
-.langToggle:hover {
+.langToggle:hover,
+.themeToggle:hover {
     transform: translateY(-2px);
-    background: rgba(255, 255, 255, 0.38);
+    background: var(--pill-bg-hover);
 }
 
 /* ========== TOAST УВЕДОМЛЕНИЕ ========== */
@@ -372,9 +474,9 @@ footer i {
     transform: translateX(-50%) translateY(-16px);
     padding: 12px 24px;
     border-radius: 50px;
-    background: rgba(12, 18, 68, 0.94);
-    color: #ffffff;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: var(--toast-bg);
+    color: var(--toast-text);
+    border: 1px solid var(--toast-border);
     font-size: 0.94rem;
     font-weight: 500;
     backdrop-filter: blur(12px);
@@ -392,7 +494,7 @@ footer i {
 }
 
 ::selection {
-    color: rgba(7, 7, 172, 0.767);
+    color: var(--selection-color);
 }
 
 /* ========== АДАПТИВ ========== */
@@ -455,6 +557,7 @@ footer i {
 
 @media (max-width: 480px) {
     body {
+        padding-top: 58px;
         background-attachment: scroll;
     }
 
@@ -465,7 +568,7 @@ footer i {
     }
 
     main {
-        margin: 16px 10px;
+        margin: 0 10px 16px 10px;
         padding: 28px 18px;
         border-radius: 26px;
     }
@@ -487,7 +590,7 @@ footer i {
         word-break: break-all;
     }
 
-    .langToggle {
+    .controls {
         top: 12px;
         right: 12px;
     }
