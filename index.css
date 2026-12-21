@@ -4,8 +4,6 @@
     box-sizing: border-box;
 }
 
-
-
 * {
     margin: 0;
     padding: 0;
@@ -16,6 +14,7 @@ body {
     margin: 0;
     padding: 0;
     line-height: 1.6;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     background-image: url("https://upload.wikimedia.org/wikipedia/commons/e/e3/%D0%9A%D1%80%D1%8B%D0%BC%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%BE%D1%81%D1%82_21_%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F_2019_%D0%B3%D0%BE%D0%B4%D0%B0.jpg");
     background-size: cover;
     background-position: center;
@@ -23,7 +22,6 @@ body {
     background-repeat: no-repeat;
     min-height: 100vh;
 }
-
 
 div {
     display: block;
@@ -73,6 +71,7 @@ main {
     border-radius: 34px;
     background: rgba(255, 255, 255, 0.15);
     backdrop-filter: blur(22px);
+    -webkit-backdrop-filter: blur(22px);
     border: 1px solid rgba(255, 255, 255, 0.38);
     box-shadow: 0 25px 65px rgba(0, 0, 0, 0.28);
     overflow: hidden;
@@ -100,80 +99,81 @@ main {
     min-width: 340px;
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 12px;
 }
 
 /* ========== НАВЫКИ ========== */
 .skills {
     display: flex;
     flex-wrap: wrap;
-    gap: 14px;
+    gap: 12px;
     margin: 8px 0 20px 0;
-  -webkit-user-select: none; /* для Safari */
-  -moz-user-select: none; /* для Firefox */
-  -ms-user-select: none; /* для Internet Explorer/Edge */
-  user-select: none; /* для остальных браузеров */
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
 }
 
 .skill-tag {
     background: rgba(255, 255, 255, 0.28);
     backdrop-filter: blur(10px);
-    padding: 9px 24px;
+    -webkit-backdrop-filter: blur(10px);
+    padding: 9px 22px;
     border-radius: 50px;
     font-weight: 500;
     border: 1px solid rgba(255, 255, 255, 0.4);
-    transition: all 0.3s;
+    transition: all 0.3s ease;
 }
 
 .skill-tag:hover {
-    background: rgba(255, 255, 255, 0.35);
+    background: rgba(255, 255, 255, 0.4);
     transform: scale(1.05);
 }
 
-/* ========== ПРОЕКТЫ — 2 в ряд + 1 под ними ========== */
+/* ========== ПРОЕКТЫ — сетка 2×2 ========== */
 .projects-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    gap: 20px;
     margin-top: 10px;
 }
 
-/* Третья карточка занимает всю ширину */
-.projects-grid .project-card:last-child {
-    grid-column: 1 / -1;
-}
-
 .project-card {
+    display: flex;
+    flex-direction: column;
     background: rgba(255, 255, 255, 0.18);
     backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
     border: 1px solid rgba(255, 255, 255, 0.35);
     border-radius: 22px;
-    padding: 26px 24px;
+    padding: 24px 22px;
     transition: all 0.35s ease;
     height: 100%;
 }
 
 .project-card:hover {
-    transform: translateY(-8px);
-    background: rgba(255, 255, 255, 0.27);
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.28);
 }
 
 .project-card h4 {
-    font-size: 1.38rem;
-    margin-bottom: 14px;
+    font-size: 1.2rem;
+    margin-bottom: 10px;
     color: rgb(2, 2, 80);
 }
 
 .project-card p {
-    font-size: 1rem;
+    font-size: 0.96rem;
     line-height: 1.55;
-    margin-bottom: 20px;
-    opacity: 0.9;
+    margin-bottom: 18px;
+    opacity: 0.92;
 }
 
 .card-link {
+    margin-top: auto;
     font-weight: 600;
     color: rgb(2, 2, 80);
+    transition: color 0.25s ease;
 }
 
 .card-link:hover {
@@ -182,123 +182,313 @@ main {
 
 /* ========== ОБО МНЕ ========== */
 .Me {
-    margin-top: 10px;
+    margin-top: 14px;
+    padding: 20px 22px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.Me h3 {
+    margin-bottom: 8px;
+}
+
+.Me p {
+    font-size: 0.98rem;
+    line-height: 1.65;
+    opacity: 0.94;
+}
+
+/* ========== CODEWARS ВИДЖЕТ ========== */
+.codewars-widget {
+    margin-top: 32px;
+    padding: 24px 26px;
+    border-radius: 24px;
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.cw-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.cw-badge-link {
+    display: inline-block;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.cw-badge-link:hover {
+    transform: translateY(-2px);
+    opacity: 0.94;
+}
+
+.cw-badge-link img {
+    height: 36px;
+    width: auto;
+}
+
+.cw-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+}
+
+.cw-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.36);
+    text-align: center;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.cw-stat:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 255, 255, 0.34);
+}
+
+.cw-stat-value {
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: rgb(2, 2, 80);
+    line-height: 1.2;
+}
+
+.cw-stat-label {
+    font-size: 0.85rem;
+    margin-top: 4px;
+    opacity: 0.85;
 }
 
 /* ========== КОНТАКТЫ И ФУТЕР ========== */
 section {
-    max-width: 1180px;
-    margin: 30px auto;
+    max-width: 1200px;
+    margin: 28px auto;
     padding: 25px 40px;
     border-radius: 30px;
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+section h3 {
+    margin-bottom: 14px;
+}
+
+#mylist ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 20px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.24);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.contact-pill:hover {
+    background: rgba(255, 255, 255, 0.38);
+    transform: translateY(-2px);
 }
 
 footer {
     text-align: center;
-    margin: 30px auto;
-    max-width: 1180px;
-}
-
-.langToggle{
-    position: absolute;
-    top: 20px;
-    right: 20px;
-    backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    padding: 2px 1px 1px 2px;
-    transition: all 0.35s ease;
-}
-
-.langToggle img{
-  border: 1px solid rgba(255, 255, 255, 0.25); 
-  backdrop-filter: blur(14px);
-  border-radius: 8px;
-}
-
-.langToggle:hover{
-    transform: translateY(-3px);
+    margin: 26px auto 34px auto;
+    max-width: 1200px;
+    padding: 0 16px;
 }
 
 footer i {
-    color: rgb(65, 22, 182);
+    display: inline-block;
+    padding: 8px 20px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.22);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.32);
+    color: rgb(2, 2, 80);
+}
+
+/* ========== ПЕРЕКЛЮЧАТЕЛЬ ЯЗЫКА ========== */
+.langToggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.24);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    width: 44px;
+    height: 36px;
+    border-radius: 10px;
+    padding: 4px;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.langToggle img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+.langToggle:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.38);
+}
+
+/* ========== TOAST УВЕДОМЛЕНИЕ ========== */
+.toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-16px);
+    padding: 12px 24px;
+    border-radius: 50px;
+    background: rgba(12, 18, 68, 0.94);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 0.94rem;
+    font-weight: 500;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
 }
 
 ::selection {
     color: rgba(7, 7, 172, 0.767);
 }
 
-.project-card p, h4{
-  -webkit-user-select: none; /* для Safari */
-  -moz-user-select: none; /* для Firefox */
-  -ms-user-select: none; /* для Internet Explorer/Edge */
-  user-select: none; /* для остальных браузеров */
-}
-
-/* планшеты */
+/* ========== АДАПТИВ ========== */
 @media (max-width: 1024px) {
     main {
         margin: 30px 20px;
-        padding: 45px 40px;
+        padding: 42px 34px;
     }
-    
-    section{
-        margin: 30px 20px;
-        padding: 45px 40px;
+
+    section {
+        margin: 24px 20px;
+        padding: 28px 34px;
     }
-        .info {
+
+    .info {
         flex-direction: column;
         align-items: center;
+        gap: 32px;
     }
-    
+
     .background_pictures img {
         width: 340px;
         height: 390px;
     }
-    
+
     .infoshort {
         min-width: 100%;
         text-align: center;
     }
-    
-    .skills {
+
+    .infoshort .project-card,
+    .Me {
+        text-align: left;
+    }
+
+    .skills,
+    #mylist ul {
         justify-content: center;
     }
+
+    section h3 {
+        text-align: center;
+    }
 }
 
-@media(max-width: 430px){
-   body{
-    background-attachment: scroll;
-   }
-  .background_pictures img {
-        width: 320px;
-        height: 370px;
+@media (max-width: 768px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
     }
-  .info{
-    flex-direction: column;
-    align-items: center;
-    align-content: center;
-  }
-  main{
-    margin: 20px 10px;
-    padding: 35px 20px;
-  }
 
-  section{
-        margin: 20px 10px;
-        padding: 35px 20px;
+    .cw-stats {
+        grid-template-columns: repeat(2, 1fr);
     }
-   .infoshort{
-    min-width: 100%;
-    text-align: center;
-   }
-   .projects-grid{
-    grid-template-columns: 1fr;
-   }
+
+    .cw-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
 
+@media (max-width: 480px) {
+    body {
+        background-attachment: scroll;
+    }
+
+    .background_pictures img {
+        width: 100%;
+        max-width: 320px;
+        height: 350px;
+    }
+
+    main {
+        margin: 16px 10px;
+        padding: 28px 18px;
+        border-radius: 26px;
+    }
+
+    section {
+        margin: 16px 10px;
+        padding: 22px 18px;
+        border-radius: 24px;
+    }
+
+    .codewars-widget {
+        padding: 18px 16px;
+    }
+
+    .contact-pill {
+        width: 100%;
+        justify-content: center;
+        font-size: 0.88rem;
+        word-break: break-all;
+    }
+
+    .langToggle {
+        top: 12px;
+        right: 12px;
+    }
+}
