@@ -127,9 +127,10 @@ a {
 
 /* ====================== ГЛАВНЫЙ БЛОК ====================== */
 main {
-    max-width: 1200px;
-    margin: 0 auto 40px auto;
-    padding: 55px 60px;
+    max-width: 1440px;
+    width: calc(100% - 48px);
+    margin: 0 auto 28px auto;
+    padding: 40px 44px;
     border-radius: 34px;
     background: var(--main-bg);
     backdrop-filter: blur(22px);
@@ -143,16 +144,22 @@ main {
 /* Фото + контент */
 .info {
     display: flex;
-    gap: 60px;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    gap: 40px;
+    align-items: stretch;
+    flex-wrap: nowrap;
+}
+
+.background_pictures {
+    flex-shrink: 0;
 }
 
 .background_pictures img {
-    width: 380px;
-    height: 430px;
+    width: 340px;
+    height: 100%;
+    min-height: 360px;
+    max-height: 460px;
     object-fit: cover;
-    border-radius: 26px;
+    border-radius: 24px;
     border: 3px solid var(--photo-border);
     transition: border-color 0.3s ease;
 }
@@ -194,12 +201,16 @@ main {
     transform: scale(1.05);
 }
 
-/* ========== ПРОЕКТЫ — сетка 2×2 ========== */
+/* ========== ПРОЕКТЫ — сетка 3×2 на широком экране ========== */
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
     margin-top: 10px;
+}
+
+.project-page .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .project-card {
@@ -209,8 +220,8 @@ main {
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--card-border);
-    border-radius: 22px;
-    padding: 24px 22px;
+    border-radius: 20px;
+    padding: 20px 18px;
     transition: all 0.35s ease;
     height: 100%;
 }
@@ -264,12 +275,12 @@ main {
     color: var(--text-muted);
 }
 
-/* ========== КАТЕГОРИИ ПРОЕКТОВ (ДЛИННЫЕ БЛОКИ) ========== */
+/* ========== КАТЕГОРИИ ПРОЕКТОВ (3 КОЛОНКИ ВО ВСЮ ШИРИНУ) ========== */
 .category-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-top: 16px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
 }
 
 .category-bar {
@@ -348,8 +359,8 @@ main {
 
 /* ========== CODEWARS ВИДЖЕТ ========== */
 .codewars-widget {
-    margin-top: 32px;
-    padding: 24px 26px;
+    margin-top: 20px;
+    padding: 22px 26px;
     border-radius: 24px;
     background: var(--card-bg);
     backdrop-filter: blur(18px);
@@ -423,9 +434,10 @@ main {
 
 /* ========== КОНТАКТЫ И ФУТЕР ========== */
 section {
-    max-width: 1200px;
-    margin: 28px auto;
-    padding: 25px 40px;
+    max-width: 1440px;
+    width: calc(100% - 48px);
+    margin: 22px auto;
+    padding: 22px 36px;
     border-radius: 30px;
     background: var(--section-bg);
     backdrop-filter: blur(16px);
@@ -580,26 +592,41 @@ footer i {
 }
 
 /* ========== АДАПТИВ ========== */
+@media (max-width: 1180px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-list {
+        grid-template-columns: 1fr;
+    }
+}
+
 @media (max-width: 1024px) {
     main {
-        margin: 30px 20px;
-        padding: 42px 34px;
+        width: auto;
+        margin: 0 20px 24px 20px;
+        padding: 36px 28px;
     }
 
     section {
-        margin: 24px 20px;
-        padding: 28px 34px;
+        width: auto;
+        margin: 20px 20px;
+        padding: 24px 28px;
     }
 
     .info {
         flex-direction: column;
         align-items: center;
-        gap: 32px;
+        flex-wrap: wrap;
+        gap: 28px;
     }
 
     .background_pictures img {
         width: 340px;
-        height: 390px;
+        height: 360px;
+        min-height: 0;
+        max-height: none;
     }
 
     .infoshort {
@@ -623,7 +650,8 @@ footer i {
 }
 
 @media (max-width: 768px) {
-    .projects-grid {
+    .projects-grid,
+    .project-page .projects-grid {
         grid-template-columns: 1fr;
     }
 
