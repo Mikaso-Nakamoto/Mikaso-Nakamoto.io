@@ -19,7 +19,7 @@ const TITLES = {
 };
 
 // ========== АВТООБНОВЛЕНИЕ ВОЗРАСТА (1 ОКТЯБРЯ В 00:00 MSK) ==========
-const BIRTH_YEAR = 2011;
+const BIRTH_YEAR = 2010;
 const BIRTH_MONTH = 10; // Октябрь
 const BIRTH_DAY = 1;
 
