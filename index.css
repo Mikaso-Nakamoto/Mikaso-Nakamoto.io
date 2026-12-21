@@ -405,11 +405,11 @@ main {
     margin-top: 20px;
 }
 
-.cw-stats-2x2 {
+.stats-row .cw-stats-2x2 {
     grid-template-columns: repeat(2, 1fr);
 }
 
-.gh-stats-3 {
+.stats-row .gh-stats-3 {
     grid-template-columns: repeat(3, 1fr);
 }
 
