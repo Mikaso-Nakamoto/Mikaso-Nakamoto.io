@@ -1,0 +1,89 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-title-ru="Babel Fish (Zen Browser) | Арсений Орлов"
+  data-title-en="Babel Fish (Zen Browser) | Arseny Orlov"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="icon" type="image/png" href="../HolyC_Logo.svg.png" />
+    <title>Babel Fish (Zen Browser) | Арсений Орлов</title>
+  </head>
+
+  <body>
+    <div class="controls">
+      <button type="button" class="themeToggle" id="themeToggle" aria-label="Переключить тему" title="Тема / Theme">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+      </button>
+      <button type="button" class="langToggle" aria-label="Switch language to English" title="RU / EN">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect y='0.667' width='3' height='0.667' fill='%230039a6'/%3E%3Crect y='1.333' width='3' height='0.667' fill='%23d52b1e'/%3E%3C/svg%3E" alt="RU" />
+      </button>
+    </div>
+
+    <main class="project-page">
+      <a href="../index.html" class="back-link" data-ru="← Назад в портфолио" data-en="← Back to portfolio">← Назад в портфолио</a>
+
+      <div class="project-hero">
+        <h1>Babel Fish (v0.1.1)</h1>
+        <p class="project-subtitle" data-ru="Лёгкое расширение для Zen Browser (Firefox MV3): потоковый перевод субтитров YouTube с английского на русский и AI-конспект видео с кликабельными таймкодами." data-en="A lightweight Zen Browser extension (Firefox MV3) for streaming YouTube EN→RU subtitle translation and AI video summaries with clickable timestamps.">Лёгкое расширение для Zen Browser (Firefox MV3): потоковый перевод субтитров YouTube с английского на русский и AI-конспект видео с кликабельными таймкодами.</p>
+        <div class="project-tags">
+          <span class="project-tag">TypeScript</span>
+          <span class="project-tag">Firefox MV3</span>
+          <span class="project-tag">WXT</span>
+          <span class="project-tag">Vitest</span>
+          <span class="project-tag">IndexedDB</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/Mikaso-Nakamoto/babel-fish-zen/releases/tag/v0.1.1" target="_blank" rel="noopener noreferrer" class="btn-primary" data-ru="Скачать релиз v0.1.1 →" data-en="Download v0.1.1 →">Скачать релиз v0.1.1 →</a>
+          <a href="https://github.com/Mikaso-Nakamoto/babel-fish-zen" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-ru="Открыть на GitHub →" data-en="Open on GitHub →">Открыть на GitHub →</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-card">
+          <h3 data-ru="Ключевые возможности" data-en="Key Features">Ключевые возможности</h3>
+          <ul class="detail-list">
+            <li data-ru="Точный тайминг по пословным меткам json3 (segs[].tOffsetMs) без залезания на следующего спикера." data-en="Accurate word-level json3 timing (segs[].tOffsetMs) without bleeding into the next speaker.">Точный тайминг по пословным меткам json3 (segs[].tOffsetMs) без залезания на следующего спикера.</li>
+            <li data-ru="AI-конспект с кликабельными таймкодами, экспортом в Markdown и панелью транскрипта в fullscreen." data-en="AI summary with clickable timestamps, Markdown export, and fullscreen transcript panel.">AI-конспект с кликабельными таймкодами, экспортом в Markdown и панелью транскрипта в fullscreen.</li>
+            <li data-ru="Поддержка LM Studio, OpenAI-совместимых API, Gemini и Google Translate + кэш в IndexedDB." data-en="Supports LM Studio, OpenAI-compatible APIs, Gemini, and Google Translate with IndexedDB caching.">Поддержка LM Studio, OpenAI-совместимых API, Gemini и Google Translate + кэш в IndexedDB.</li>
+            <li data-ru="Любая скорость воспроизведения (0.25x–3x+), кнопка RU в плеере и горячая клавиша Alt+R." data-en="Any playback speed (0.25x–3x+), RU player button, and Alt+R hotkey.">Любая скорость воспроизведения (0.25x–3x+), кнопка RU в плеере и горячая клавиша Alt+R.</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3 data-ru="Сборка из исходников" data-en="Build from Source">Сборка из исходников</h3>
+          <p data-ru="Требуется Node.js 22+:" data-en="Requires Node.js 22+:">Требуется Node.js 22+:</p>
+          <div class="code-block">npm install
+npm run build
+npm run zip
+npm test</div>
+        </div>
+        <div class="detail-card full-width">
+          <h3 data-ru="Контрольная сумма SHA-256 (babel-fish-zen-v0.1.1.zip)" data-en="SHA-256 Checksum (babel-fish-zen-v0.1.1.zip)">Контрольная сумма SHA-256 (babel-fish-zen-v0.1.1.zip)</h3>
+          <div class="hash-box">04474ec09bcfc1e720653daede1a3431db2e393a24a6e64733766ba335f76acb</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <i data-ru="© 2026 Арсений Орлов. Все права защищены лично мной." data-en="© 2026 Arseny Orlov. All rights are reserved by me personally.">© 2026 Арсений Орлов. Все права защищены лично мной.</i>
+    </footer>
+
+    <script src="../index.js"></script>
+  </body>
+</html>

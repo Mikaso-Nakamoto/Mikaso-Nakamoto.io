@@ -1,0 +1,87 @@
+<!doctype html>
+<html
+  lang="ru"
+  data-title-ru="LW-VPN | Арсений Орлов"
+  data-title-en="LW-VPN | Arseny Orlov"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("theme");
+        var theme =
+          saved === "dark" || saved === "light"
+            ? saved
+            : window.matchMedia &&
+                window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <link rel="stylesheet" href="../index.css" />
+    <link rel="icon" type="image/png" href="../HolyC_Logo.svg.png" />
+    <title>LW-VPN | Арсений Орлов</title>
+  </head>
+
+  <body>
+    <div class="controls">
+      <button type="button" class="themeToggle" id="themeToggle" aria-label="Переключить тему" title="Тема / Theme">
+        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
+        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5" /><line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" /><line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" /><line x1="1" y1="12" x2="3" y2="12" /><line x1="21" y1="12" x2="23" y2="12" /><line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" /></svg>
+      </button>
+      <button type="button" class="langToggle" aria-label="Switch language to English" title="RU / EN">
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 2'%3E%3Crect width='3' height='2' fill='%23fff'/%3E%3Crect y='0.667' width='3' height='0.667' fill='%230039a6'/%3E%3Crect y='1.333' width='3' height='0.667' fill='%23d52b1e'/%3E%3C/svg%3E" alt="RU" />
+      </button>
+    </div>
+
+    <main class="project-page">
+      <a href="../index.html" class="back-link" data-ru="← Назад в портфолио" data-en="← Back to portfolio">← Назад в портфолио</a>
+
+      <div class="project-hero">
+        <h1>LW-VPN</h1>
+        <p class="project-subtitle" data-ru="Портативный комплект для флешки/SSD: весь трафик браузера LibreWolf идёт через ваш VPN (VLESS + REALITY / TCP) из подписки. Без установки в систему и без прав администратора." data-en="A portable USB/SSD kit that routes all LibreWolf browser traffic through your VLESS + REALITY (TCP) VPN subscription. Zero system installation and no administrator rights required.">Портативный комплект для флешки/SSD: весь трафик браузера LibreWolf идёт через ваш VPN (VLESS + REALITY / TCP) из подписки. Без установки в систему и без прав администратора.</p>
+        <div class="project-tags">
+          <span class="project-tag">PowerShell</span>
+          <span class="project-tag">Xray-core</span>
+          <span class="project-tag">VLESS + REALITY</span>
+          <span class="project-tag">LibreWolf</span>
+        </div>
+        <div class="project-actions">
+          <a href="https://github.com/Mikaso-Nakamoto/LW-VPN/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer" class="btn-primary" data-ru="Скачать релиз v1.0.0 →" data-en="Download v1.0.0 →">Скачать релиз v1.0.0 →</a>
+          <a href="https://github.com/Mikaso-Nakamoto/LW-VPN" target="_blank" rel="noopener noreferrer" class="btn-secondary" data-ru="Открыть на GitHub →" data-en="Open on GitHub →">Открыть на GitHub →</a>
+        </div>
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-card">
+          <h3 data-ru="Архитектура и защита" data-en="Architecture & Security">Архитектура и защита</h3>
+          <ul class="detail-list">
+            <li data-ru="Fail-closed прокси: LibreWolf идёт только через SOCKS5 127.0.0.1:10808 и никогда напрямую." data-en="Fail-closed proxy: LibreWolf routes strictly via SOCKS5 127.0.0.1:10808 and never falls back directly.">Fail-closed прокси: LibreWolf идёт только через SOCKS5 127.0.0.1:10808 и никогда напрямую.</li>
+            <li data-ru="Удалённый DNS (socks_remote_dns=true), отключённые WebRTC, HTTP/3 и дисковый кэш." data-en="Remote DNS (socks_remote_dns=true) with WebRTC, HTTP/3, and disk cache disabled.">Удалённый DNS (socks_remote_dns=true), отключённые WebRTC, HTTP/3 и дисковый кэш.</li>
+            <li data-ru="Профиль браузера и загрузки остаются на флешке (опция LWVPN_WIPE_SESSION=1)." data-en="Browser profile and downloads stay on the drive (optional LWVPN_WIPE_SESSION=1).">Профиль браузера и загрузки остаются на флешке (опция LWVPN_WIPE_SESSION=1).</li>
+          </ul>
+        </div>
+        <div class="detail-card">
+          <h3 data-ru="Быстрый старт" data-en="Quick Start">Быстрый старт</h3>
+          <ul class="detail-list">
+            <li data-ru="Распакуйте архив LW-VPN-v1.0.0.zip на SSD/флешку." data-en="Extract LW-VPN-v1.0.0.zip onto your USB/SSD drive.">Распакуйте архив LW-VPN-v1.0.0.zip на SSD/флешку.</li>
+            <li data-ru="Запустите «6 - Установить или обновить компоненты.cmd» (скачает Xray и LibreWolf)." data-en="Run step 6 script to download Xray-core and portable LibreWolf.">Запустите «6 - Установить или обновить компоненты.cmd» (скачает Xray и LibreWolf).</li>
+            <li data-ru="Добавьте подписку через «2 - Обновить подписку.cmd» и запустите «1 - Запуск LibreWolf (VPN).cmd»." data-en="Add your subscription URL via step 2 and launch via step 1.">Добавьте подписку через «2 - Обновить подписку.cmd» и запустите «1 - Запуск LibreWolf (VPN).cmd».</li>
+          </ul>
+        </div>
+        <div class="detail-card full-width">
+          <h3 data-ru="Контрольная сумма SHA-256 (LW-VPN-v1.0.0.zip)" data-en="SHA-256 Checksum (LW-VPN-v1.0.0.zip)">Контрольная сумма SHA-256 (LW-VPN-v1.0.0.zip)</h3>
+          <div class="hash-box">a8362aaa0bffdec8ba8fc4ee228c642f26ab38b15e612754ddc592121ab4644e</div>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <i data-ru="© 2026 Арсений Орлов. Все права защищены лично мной." data-en="© 2026 Arseny Orlov. All rights are reserved by me personally.">© 2026 Арсений Орлов. Все права защищены лично мной.</i>
+    </footer>
+
+    <script src="../index.js"></script>
+  </body>
+</html>
