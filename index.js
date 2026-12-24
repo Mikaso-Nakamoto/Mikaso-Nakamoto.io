@@ -193,6 +193,16 @@ updateAgeText();
 scheduleNextBirthdayUpdate();
 
 // ========== СТАТИСТИКА CODEWARS ==========
+async function fetchWithTimeout(url, timeoutMs = 5000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadCodewarsStats() {
   const rankEl = document.getElementById("cw-rank");
   const honorEl = document.getElementById("cw-honor");
@@ -201,7 +211,7 @@ async function loadCodewarsStats() {
   if (!rankEl && !honorEl && !completedEl && !scoreEl) return;
 
   try {
-    const res = await fetch("https://www.codewars.com/api/v1/users/Mikaso-Nakamoto");
+    const res = await fetchWithTimeout("https://www.codewars.com/api/v1/users/Mikaso-Nakamoto");
     if (!res.ok) return;
     const data = await res.json();
 
@@ -275,8 +285,8 @@ async function loadGitHubStats() {
 
   try {
     const [userRes, reposRes] = await Promise.all([
-      fetch("https://api.github.com/users/Mikaso-Nakamoto"),
-      fetch("https://api.github.com/users/Mikaso-Nakamoto/repos?per_page=100"),
+      fetchWithTimeout("https://api.github.com/users/Mikaso-Nakamoto"),
+      fetchWithTimeout("https://api.github.com/users/Mikaso-Nakamoto/repos?per_page=100"),
     ]);
 
     if (userRes.ok) {
@@ -352,7 +362,7 @@ async function loadGitHubContributions() {
   if (!grid) return;
 
   try {
-    const res = await fetch(
+    const res = await fetchWithTimeout(
       "https://github-contributions-api.jogruber.de/v4/Mikaso-Nakamoto?y=last"
     );
     if (!res.ok) return;

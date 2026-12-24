@@ -3,20 +3,20 @@
     --text-muted: rgba(2, 2, 80, 0.85);
     --accent: rgb(7, 7, 172);
     --overlay: rgba(5, 10, 28, 0);
-    --main-bg: rgba(255, 255, 255, 0.16);
-    --main-border: rgba(255, 255, 255, 0.38);
-    --card-bg: rgba(255, 255, 255, 0.18);
-    --card-bg-hover: rgba(255, 255, 255, 0.3);
-    --card-border: rgba(255, 255, 255, 0.36);
-    --pill-bg: rgba(255, 255, 255, 0.25);
-    --pill-bg-hover: rgba(255, 255, 255, 0.4);
-    --pill-border: rgba(255, 255, 255, 0.4);
-    --section-bg: rgba(255, 255, 255, 0.14);
-    --section-border: rgba(255, 255, 255, 0.28);
-    --footer-bg: rgba(255, 255, 255, 0.24);
-    --footer-border: rgba(255, 255, 255, 0.34);
-    --photo-border: rgba(255, 255, 255, 0.45);
-    --shadow: 0 25px 65px rgba(0, 0, 0, 0.28);
+    --main-bg: rgba(255, 255, 255, 0.72);
+    --main-border: rgba(255, 255, 255, 0.5);
+    --card-bg: rgba(255, 255, 255, 0.62);
+    --card-bg-hover: rgba(255, 255, 255, 0.82);
+    --card-border: rgba(255, 255, 255, 0.55);
+    --pill-bg: rgba(255, 255, 255, 0.66);
+    --pill-bg-hover: rgba(255, 255, 255, 0.86);
+    --pill-border: rgba(255, 255, 255, 0.6);
+    --section-bg: rgba(255, 255, 255, 0.68);
+    --section-border: rgba(255, 255, 255, 0.45);
+    --footer-bg: rgba(255, 255, 255, 0.72);
+    --footer-border: rgba(255, 255, 255, 0.5);
+    --photo-border: rgba(255, 255, 255, 0.6);
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
     --toast-bg: rgba(12, 18, 68, 0.94);
     --toast-text: #ffffff;
     --toast-border: rgba(255, 255, 255, 0.25);
@@ -33,20 +33,20 @@
     --text-muted: rgba(203, 213, 225, 0.9);
     --accent: #93c5fd;
     --overlay: rgba(5, 10, 28, 0.58);
-    --main-bg: rgba(15, 23, 42, 0.56);
+    --main-bg: rgba(15, 23, 42, 0.8);
     --main-border: rgba(255, 255, 255, 0.14);
-    --card-bg: rgba(15, 23, 42, 0.52);
-    --card-bg-hover: rgba(30, 41, 59, 0.68);
+    --card-bg: rgba(15, 23, 42, 0.72);
+    --card-bg-hover: rgba(30, 41, 59, 0.86);
     --card-border: rgba(255, 255, 255, 0.14);
-    --pill-bg: rgba(30, 41, 59, 0.6);
-    --pill-bg-hover: rgba(51, 65, 85, 0.78);
+    --pill-bg: rgba(30, 41, 59, 0.78);
+    --pill-bg-hover: rgba(51, 65, 85, 0.9);
     --pill-border: rgba(255, 255, 255, 0.18);
-    --section-bg: rgba(15, 23, 42, 0.54);
+    --section-bg: rgba(15, 23, 42, 0.78);
     --section-border: rgba(255, 255, 255, 0.14);
-    --footer-bg: rgba(15, 23, 42, 0.6);
+    --footer-bg: rgba(15, 23, 42, 0.82);
     --footer-border: rgba(255, 255, 255, 0.16);
     --photo-border: rgba(255, 255, 255, 0.22);
-    --shadow: 0 25px 65px rgba(0, 0, 0, 0.55);
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
     --toast-bg: rgba(226, 232, 240, 0.96);
     --toast-text: #0f172a;
     --toast-border: rgba(255, 255, 255, 0.4);
@@ -143,12 +143,12 @@ main {
     padding: 40px 44px;
     border-radius: 34px;
     background: var(--main-bg);
-    backdrop-filter: blur(22px);
-    -webkit-backdrop-filter: blur(22px);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--main-border);
     box-shadow: var(--shadow);
     overflow: hidden;
-    transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 /* Фото + контент */
@@ -211,13 +211,11 @@ main {
 
 .skill-tag {
     background: var(--pill-bg);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
     padding: 9px 22px;
     border-radius: 50px;
     font-weight: 500;
     border: 1px solid var(--pill-border);
-    transition: all 0.3s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
 }
 
 .skill-tag:hover {
@@ -241,12 +239,10 @@ main {
     display: flex;
     flex-direction: column;
     background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--card-border);
     border-radius: 20px;
     padding: 20px 18px;
-    transition: all 0.35s ease;
+    transition: transform 0.2s ease, background-color 0.2s ease;
     height: 100%;
 }
 
@@ -395,10 +391,8 @@ main {
     padding: 22px 24px;
     border-radius: 24px;
     background: var(--card-bg);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
     border: 1px solid var(--card-border);
-    transition: background 0.3s ease, border-color 0.3s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 .project-page .codewars-widget {
@@ -518,7 +512,6 @@ main {
     height: 12px;
     border-radius: 3px;
     background: var(--contrib-0);
-    transition: transform 0.15s ease, background 0.25s ease;
 }
 
 .contrib-grid .contrib-cell {
@@ -614,10 +607,10 @@ section {
     padding: 22px 36px;
     border-radius: 30px;
     background: var(--section-bg);
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border: 1px solid var(--section-border);
-    transition: background 0.3s ease, border-color 0.3s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 section h3 {
@@ -661,11 +654,9 @@ footer i {
     padding: 8px 20px;
     border-radius: 50px;
     background: var(--footer-bg);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--footer-border);
     color: var(--text);
-    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 /* ========== ПЕРЕКЛЮЧАТЕЛИ (ТЕМА И ЯЗЫК) ========== */
@@ -829,6 +820,25 @@ footer i {
 }
 
 @media (max-width: 768px) {
+    /* На телефонах и IronFox отключаем дорогой backdrop-filter и фиксированный фон ради плавных 60 FPS */
+    body {
+        background-attachment: scroll;
+    }
+
+    main,
+    section,
+    .langToggle,
+    .themeToggle,
+    .toast {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    main {
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+        border-radius: 24px;
+    }
+
     .projects-grid,
     .project-page .projects-grid {
         grid-template-columns: 1fr;
